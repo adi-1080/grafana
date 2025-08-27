@@ -1,0 +1,76 @@
+{
+    "annotations": {
+        "list": []
+    },
+    "panels": [
+        {
+            "type": "stat",
+            "title": "Requests in last 5m",
+            "targets": [
+                {
+                    "expr": "sum(increase(http_requests_total[5m]))",
+                    "refId": "A"
+                }
+            ],
+            "gridPos": {
+                "h": 6,
+                "w": 8,
+                "x": 0,
+                "y": 0
+            }
+        },
+        {
+            "type": "timeseries",
+            "title": "P95 Latency (ms)",
+            "targets": [
+                {
+                    "expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le, handler)) * 1000",
+                    "refId": "A"
+                }
+            ],
+            "gridPos": {
+                "h": 8,
+                "w": 16,
+                "x": 8,
+                "y": 0
+            }
+        },
+        {
+            "type": "logs",
+            "title": "App Logs",
+            "datasource": {
+                "type": "loki",
+                "uid": "Loki"
+            },
+            "targets": [
+                {
+                    "expr": "{job=\"fastapi-app\"}",
+                    "refId": "A"
+                }
+            ],
+            "gridPos": {
+                "h": 10,
+                "w": 24,
+                "x": 0,
+                "y": 8
+            }
+        },
+        {
+            "type": "traces",
+            "title": "Recent Traces",
+            "datasource": {
+                "type": "tempo",
+                "uid": "Tempo"
+            },
+            "gridPos": {
+                "h": 10,
+                "w": 24,
+                "x": 0,
+                "y": 18
+            }
+        }
+    ],
+    "schemaVersion": 38,
+    "title": "FastAPI Observability",
+    "version": 1
+}
